@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Чек-лист подготовки к ЕГЭ. Профильная математика 2026</title>
+<style>
+  :root {
+    --bg: #f5f4f0;
+    --card: #ffffff;
+    --border: #ddd9d0;
+    --border-strong: #c7c2b6;
+    --text: #262521;
+    --text-secondary: #6b6860;
+    --text-muted: #96938a;
+    --accent: #3c34a8;
+    --accent-bg: #eeedfe;
+    --green: #0f6e56;
+    --green-bg: #e1f5ee;
+    --amber: #854f0b;
+    --amber-bg: #faeeda;
+    --red: #a32d2d;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0 0 4rem;
+    line-height: 1.5;
+  }
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+  header {
+    padding: 2rem 0 1rem;
+  }
+  h1 {
+    font-size: 26px;
+    font-weight: 600;
+    margin: 0 0 0.4rem;
+  }
+  .subtitle {
+    color: var(--text-secondary);
+    font-size: 15px;
+    margin: 0 0 1.5rem;
+  }
+
+  /* summary dashboard */
+  .dashboard {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  .dash-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.6rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .dash-total {
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .dash-percent {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .progress-outer {
+    width: 100%;
+    height: 10px;
+    background: var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .progress-inner {
+    height: 100%;
+    background: linear-gradient(90deg, #7f77dd, #3c34a8);
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: 6px;
+  }
+  .dash-controls {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.9rem;
+    flex-wrap: wrap;
+  }
+  button.ctrl {
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: #fff;
+    cursor: pointer;
+    color: var(--text);
+  }
+  button.ctrl:hover { background: var(--bg); }
+  button.ctrl.danger { color: var(--red); border-color: #e0b8b8; }
+
+  /* task blocks */
+  .task {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .task-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    cursor: pointer;
+    user-select: none;
+    gap: 12px;
+  }
+  .task-header:hover { background: #fafaf8; }
+  .task-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+  }
+  .task-num {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--accent-bg);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .task-num.done {
+    background: var(--green-bg);
+    color: var(--green);
+  }
+  .task-name {
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .task-badge {
+    font-size: 12px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+  .task-badge.done { color: var(--green); font-weight: 600; }
+  .chevron {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+    color: var(--text-muted);
+  }
+  .task.open .chevron { transform: rotate(180deg); }
+
+  .task-progress-bar {
+    height: 4px;
+    background: var(--border);
+  }
+  .task-progress-fill {
+    height: 100%;
+    background: var(--green);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  .task-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease;
+  }
+  .task.open .task-body {
+    max-height: 3000px;
+  }
+  .task-body-inner {
+    padding: 4px 18px 16px;
+  }
+
+  .subtopic {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 4px;
+    border-top: 1px solid #f0efe9;
+    font-size: 14.5px;
+  }
+  .subtopic:first-child { border-top: none; }
+  .subtopic input[type="checkbox"] {
+    margin-top: 3px;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: var(--green);
+    cursor: pointer;
+  }
+  .subtopic label {
+    cursor: pointer;
+    flex: 1;
+  }
+  .subtopic.checked label {
+    color: var(--text-secondary);
+    text-decoration: line-through;
+    text-decoration-color: var(--border-strong);
+  }
+  .subtopic a {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 12.5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 2px 8px;
+    border: 1px solid var(--accent-bg);
+    border-radius: 6px;
+    margin-top: 1px;
+  }
+  .subtopic a:hover { background: var(--accent-bg); }
+
+  .excluded-box {
+    background: #fdf6f6;
+    border: 1px solid #f0d9d9;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-top: 1.5rem;
+    font-size: 14px;
+  }
+  .excluded-box h3 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: var(--red);
+    font-weight: 600;
+  }
+  .excluded-box ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    color: var(--text-secondary);
+  }
+  .excluded-box li { margin-bottom: 3px; }
+
+  footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 12.5px;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    margin: 1.8rem 0 0.6rem;
+  }
+
+  @media (max-width: 600px) {
+    .dash-percent { font-size: 22px; }
+    .task-name { font-size: 14.5px; }
+    .task-num { width: 28px; height: 28px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Чек-лист подготовки к ЕГЭ. Профильная математика</h1>
+    <p class="subtitle">На основе кодификатора ФИПИ 2026 г. и разбивки заданий math100.ru. Отмечайте подтему, когда решаете её уверенно и без ошибок — когда все галочки в задании закрыты, значит вы решаете этот номер на 100%.</p>
+  </header>
+
+  <div class="dashboard">
+    <div class="dash-top">
+      <div class="dash-total"><span id="doneCount">0</span> / <span id="totalCount">0</span> подтем освоено</div>
+      <div class="dash-percent"><span id="percent">0</span>%</div>
+    </div>
+    <div class="progress-outer"><div class="progress-inner" id="progressInner"></div></div>
+    <div class="dash-controls">
+      <button class="ctrl" id="expandAll">Развернуть всё</button>
+      <button class="ctrl" id="collapseAll">Свернуть всё</button>
+      <button class="ctrl danger" id="resetAll">Сбросить прогресс</button>
+    </div>
+  </div>
+
+  <div class="section-label">Часть 1 · задания 1–12</div>
+  <div id="part1"></div>
+
+  <div class="section-label">Часть 2 · задания 13–19</div>
+  <div id="part2"></div>
+
+  <div class="excluded-box">
+    <h3>Не входит в ЕГЭ 2026 (можно не тратить время)</h3>
+    <ul>
+      <li>Матрица системы линейных уравнений, определитель матрицы</li>
+      <li>Точки разрыва, асимптоты графиков функций как отдельная теория</li>
+      <li>Дифференциальные уравнения (только "приводить примеры", решать не требуется)</li>
+    </ul>
+  </div>
+
+  <footer>
+    Прогресс сохраняется автоматически в этом браузере на этом устройстве. Если очистить историю браузера — прогресс сотрётся, поэтому раз в 1–2 недели можно делать резервную копию (кнопка появится после первых отметок).
+  </footer>
+</div>
+
+<script>
+const DATA = [
+  {
+    num: 1, title: "Планиметрия", part: 1,
+    subs: [
+      ["Прямоугольный треугольник", "https://math100.ru/prof-ege_2023_1-1"],
+      ["Равнобедренный треугольник", "https://math100.ru/prof-ege_2023_1-2"],
+      ["Треугольник общего вида", "https://math100.ru/prof-ege_2023_1-3"],
+      ["Квадрат, прямоугольник, параллелограмм, ромб", "https://math100.ru/prof-ege_2023_1-4"],
+      ["Трапеция", "https://math100.ru/prof-ege_2023_1-5"],
+      ["Центральные и вписанные углы", "https://math100.ru/prof-ege_2023_1-6"],
+      ["Окружность, касательная, хорда, секущая", "https://math100.ru/prof-ege_2023_1-7"],
+      ["Вписанные окружности", "https://math100.ru/prof-ege_2023_1-8"],
+      ["Описанные окружности", "https://math100.ru/prof-ege_2023_1-9"]
+    ]
+  },
+  {
+    num: 2, title: "Векторы", part: 1,
+    subs: [
+      ["Векторы", "https://math100.ru/prof-ege_2023_2V-1"],
+      ["Простейшие задачи в координатах", "https://math100.ru/prof-ege_2023_2V-2"],
+      ["Скалярное произведение векторов", "https://math100.ru/prof-ege_2023_2V-3"]
+    ]
+  },
+  {
+    num: 3, title: "Стереометрия (базовая)", part: 1,
+    subs: [
+      ["Куб, прямоугольный параллелепипед", "https://math100.ru/prof-ege_2023_2-1"],
+      ["Элементы составных многогранников", "https://math100.ru/prof-ege_2023_2-2"],
+      ["Площадь поверхности и объём составного многогранника", "https://math100.ru/prof-ege_2023_2-3"],
+      ["Призма", "https://math100.ru/prof-ege_2023_2-4"],
+      ["Пирамида", "https://math100.ru/prof-ege_2023_2-5"],
+      ["Цилиндр, конус, шар", "https://math100.ru/prof-ege_2023_2-6"],
+      ["Комбинация тел", "https://math100.ru/prof-ege_2023_2-7"]
+    ]
+  },
+  {
+    num: 4, title: "Теория вероятностей (базовая)", part: 1,
+    subs: [
+      ["Классическое определение вероятности", "https://math100.ru/prof-ege_2023_3-1"],
+      ["Теоремы о вероятностях событий", "https://math100.ru/prof-ege_2023_3-2"]
+    ]
+  },
+  {
+    num: 5, title: "Теория вероятностей (повышенная)", part: 1,
+    subs: [
+      ["Теоремы о вероятностях событий", "https://math100.ru/prof-ege_2023_4-1"],
+      ["Теория вероятностей повышенной сложности", "https://math100.ru/prof-ege_2023_4-2"]
+    ]
+  },
+  {
+    num: 6, title: "Простейшие уравнения", part: 1,
+    subs: [
+      ["Рациональные уравнения", "https://math100.ru/prof-ege_2023_5-1/"],
+      ["Иррациональные уравнения", "https://math100.ru/prof-ege_2023_5-2"],
+      ["Показательные уравнения", "https://math100.ru/prof-ege_2023_5-3"],
+      ["Логарифмические уравнения", "https://math100.ru/prof-ege_2023_5-4"],
+      ["Тригонометрические уравнения", "https://math100.ru/prof-ege_2023_5-5"]
+    ]
+  },
+  {
+    num: 7, title: "Вычисления и преобразования", part: 1,
+    subs: [
+      ["Вычисление значений рациональных выражений", "https://math100.ru/prof-ege_2023_6-1"],
+      ["Вычисление значений иррациональных выражений", "https://math100.ru/prof-ege_2023_6-2"],
+      ["Вычисление значений степенных выражений", "https://math100.ru/prof-ege_2023_6-3"],
+      ["Вычисление значений логарифмических выражений", "https://math100.ru/prof-ege_2023_6-4"],
+      ["Вычисление значений тригонометрических выражений", "https://math100.ru/prof-ege_2023_6-5"]
+    ]
+  },
+  {
+    num: 8, title: "Производная и первообразная", part: 1,
+    subs: [
+      ["Физический смысл производной", "https://math100.ru/prof-ege_2023_7-1"],
+      ["Геометрический смысл производной, касательная", "https://math100.ru/prof-ege_2023_7-2"],
+      ["Применение производной к исследованию функций", "https://math100.ru/prof-ege_2023_7-3"],
+      ["Первообразная", "https://math100.ru/prof-ege_2023_7-4"]
+    ]
+  },
+  {
+    num: 9, title: "Задачи с прикладным содержанием", part: 1,
+    subs: [
+      ["Рациональные уравнения и неравенства", "https://math100.ru/prof-ege_2023_8-1"],
+      ["Иррациональные уравнения и неравенства", "https://math100.ru/prof-ege_2023_8-2"],
+      ["Показательные и логарифмические уравнения и неравенства", "https://math100.ru/prof-ege_2023_8-3"],
+      ["Тригонометрические уравнения и неравенства", "https://math100.ru/prof-ege_2023_8-4"]
+    ]
+  },
+  {
+    num: 10, title: "Текстовые задачи", part: 1,
+    subs: [
+      ["Задачи на движение по прямой", "https://math100.ru/prof-ege_2023_9-1"],
+      ["Задачи на движение по окружности", "https://math100.ru/prof-ege_2023_9-2"],
+      ["Задачи на движение по воде", "https://math100.ru/prof-ege_2023_9-3"],
+      ["Задачи на работу", "https://math100.ru/prof-ege_2023_9-4"],
+      ["Задачи на проценты, смеси и сплавы", "https://math100.ru/prof-ege_2023_9-5"],
+      ["Задачи на прогрессии", "https://math100.ru/prof-ege_2023_9-6"]
+    ]
+  },
+  {
+    num: 11, title: "Анализ графиков", part: 1,
+    subs: [
+      ["Прямая", "https://math100.ru/prof-ege_2023_10-1"],
+      ["Парабола", "https://math100.ru/prof-ege_2023_10-2"],
+      ["Гипербола", "https://math100.ru/prof-ege_2023_10-3"],
+      ["Логарифмическая и показательная функции", "https://math100.ru/prof-ege_2023_10-4"],
+      ["Иррациональные функции", "https://math100.ru/prof-ege_2023_10-5"],
+      ["Тригонометрические функции", "https://math100.ru/prof-ege_2023_10-6"]
+    ]
+  },
+  {
+    num: 12, title: "Наибольшее / наименьшее значение функции", part: 1,
+    subs: [
+      ["Степенные, иррациональные и дробные функции", "https://math100.ru/prof-ege_2023_11-1"],
+      ["Логарифмические функции", "https://math100.ru/prof-ege_2023_11-2"],
+      ["Показательные функции", "https://math100.ru/prof-ege_2023_11-3"],
+      ["Тригонометрические функции", "https://math100.ru/prof-ege_2023_11-4"],
+      ["Исследование функций без помощи производной", "https://math100.ru/prof-ege_2023_11-5"]
+    ]
+  },
+  {
+    num: 13, title: "Уравнения (продвинутые)", part: 2,
+    subs: [
+      ["Рациональные уравнения", "https://math100.ru/prof-ege_2022_12-1"],
+      ["Уравнения с модулями", "https://math100.ru/prof-ege_2022_12-2"],
+      ["Иррациональные уравнения", "https://math100.ru/prof-ege_2022_12-3"],
+      ["Тригонометрические уравнения", "https://math100.ru/prof-ege_2022_12-4"],
+      ["Показательные уравнения", "https://math100.ru/prof-ege_2022_12-5"],
+      ["Логарифмические уравнения", "https://math100.ru/prof-ege_2022_12-6"],
+      ["Тригонометрические уравнения, содержащие ОДЗ", "https://math100.ru/prof-ege_2022_12-7"],
+      ["Уравнения смешанного типа с тригонометрией", "https://math100.ru/prof-ege_2022_12-8"]
+    ]
+  },
+  {
+    num: 14, title: "Стереометрия (продвинутая)", part: 2,
+    subs: [
+      ["Вычисление отношений отрезков", "https://math100.ru/prof-ege_2022_13-1"],
+      ["Расстояние от точки до прямой / плоскости", "https://math100.ru/prof-ege_2022_13-2"],
+      ["Угол между прямыми", "https://math100.ru/prof-ege_2022_13-3"],
+      ["Площадь сечения", "https://math100.ru/prof-ege_2022_13-4"],
+      ["Расстояние между скрещивающимися прямыми", "https://math100.ru/prof-ege_2022_13-5"],
+      ["Угол между плоскостями", "https://math100.ru/prof-ege_2022_13-6"],
+      ["Угол между прямой и плоскостью", "https://math100.ru/prof-ege_2022_13-7"],
+      ["Фигуры вращения: цилиндр, конус, шар", "https://math100.ru/prof-ege_2022_13-8"],
+      ["Объём многогранника", "https://math100.ru/prof-ege_2022_13-9"]
+    ]
+  },
+  {
+    num: 15, title: "Неравенства", part: 2,
+    subs: [
+      ["Рациональные неравенства", "https://math100.ru/prof-ege_2022_14-1"],
+      ["Неравенства с модулями", "https://math100.ru/prof-ege_2022_14-2"],
+      ["Показательные неравенства", "https://math100.ru/prof-ege_2022_14-3"],
+      ["Логарифмические неравенства", "https://math100.ru/prof-ege_2022_14-4"],
+      ["Логарифмические неравенства с переменным основанием", "https://math100.ru/prof-ege_2022_14-5"]
+    ]
+  },
+  {
+    num: 16, title: "Финансовая математика", part: 2,
+    subs: [
+      ["Задачи о вкладах и кредитовании", "https://math100.ru/prof-ege_2022_15-1"],
+      ["Экономические задачи на оптимизацию", "https://math100.ru/prof-ege_2022_15-2"]
+    ]
+  },
+  {
+    num: 17, title: "Планиметрия (продвинутая)", part: 2,
+    subs: [
+      ["Треугольник и его элементы", "https://math100.ru/prof-ege_2022_16-1"],
+      ["Многоугольники", "https://math100.ru/prof-ege_2022_16-2"],
+      ["Отношение отрезков и площадей", "https://math100.ru/prof-ege_2022_16-3"],
+      ["Окружности", "https://math100.ru/prof-ege_2022_16-4"],
+      ["Окружности, связанные с треугольником", "https://math100.ru/prof-ege_2022_16-5"],
+      ["Окружности, связанные с четырёхугольником", "https://math100.ru/prof-ege_2022_16-6"]
+    ]
+  },
+  {
+    num: 18, title: "Задача с параметром", part: 2,
+    subs: [
+      ["Линейные уравнения, неравенства и системы с параметрами", "https://math100.ru/prof-ege_2022_17-1"],
+      ["Исследование дискриминанта и теорема Виета", "https://math100.ru/prof-ege_2022_17-2"],
+      ["Расположение корней квадратного трёхчлена", "https://math100.ru/prof-ege_2022_17-3"],
+      ["Квадратные неравенства с параметрами", "https://math100.ru/prof-ege_2022_17-4"],
+      ["Задачи, сводящиеся к исследованию квадратного трёхчлена", "https://math100.ru/prof-ege_2022_17-5"],
+      ["Монотонность и ограниченность функций", "https://math100.ru/prof-ege_2022_17-6"],
+      ["Инвариантность функций", "https://math100.ru/prof-ege_2022_17-7"],
+      ["Графический метод: построение графиков в Oxy", "https://math100.ru/prof-ege_2022_17-8"],
+      ["Графический метод: метод областей", "https://math100.ru/prof-ege_2022_17-9"],
+      ["Уравнения, неравенства и системы с параметрами (смешанные)", "https://math100.ru/prof-ege_2022_17-10"]
+    ]
+  },
+  {
+    num: 19, title: "Числа и их свойства", part: 2,
+    subs: [
+      ["Числа и их свойства", "https://math100.ru/prof-ege_2022_18-1"],
+      ["Числовые наборы на карточках и досках", "https://math100.ru/prof-ege_2022_18-2"],
+      ["Последовательности и прогрессии", "https://math100.ru/prof-ege_2022_18-3"],
+      ["Сюжетные задачи: кино, театр", "https://math100.ru/prof-ege_2022_18-4"]
+    ]
+  }
+];
+
+const STORAGE_KEY = "ege2026_checklist_progress";
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) { return {}; }
+}
+function saveState(state) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+let state = loadState();
+
+function subKey(taskNum, subIdx) { return taskNum + "_" + subIdx; }
+
+function render() {
+  const p1 = document.getElementById("part1");
+  const p2 = document.getElementById("part2");
+  p1.innerHTML = "";
+  p2.innerHTML = "";
+
+  DATA.forEach(task => {
+    const el = buildTask(task);
+    if (task.part === 1) p1.appendChild(el);
+    else p2.appendChild(el);
+  });
+
+  updateDashboard();
+}
+
+function buildTask(task) {
+  const wrap = document.createElement("div");
+  wrap.className = "task";
+  wrap.dataset.taskNum = task.num;
+
+  const header = document.createElement("div");
+  header.className = "task-header";
+  header.innerHTML = `
+    <div class="task-title-wrap">
+      <div class="task-num">${task.num}</div>
+      <div class="task-name">${task.title}</div>
+    </div>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div class="task-badge"></div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+  `;
+  header.addEventListener("click", () => {
+    wrap.classList.toggle("open");
+  });
+
+  const progressBar = document.createElement("div");
+  progressBar.className = "task-progress-bar";
+  progressBar.innerHTML = `<div class="task-progress-fill"></div>`;
+
+  const body = document.createElement("div");
+  body.className = "task-body";
+  const bodyInner = document.createElement("div");
+  bodyInner.className = "task-body-inner";
+
+  task.subs.forEach((sub, idx) => {
+    const [name, url] = sub;
+    const key = subKey(task.num, idx);
+    const row = document.createElement("div");
+    row.className = "subtopic" + (state[key] ? " checked" : "");
+    const cbId = "cb_" + key;
+    row.innerHTML = `
+      <input type="checkbox" id="${cbId}" ${state[key] ? "checked" : ""}>
+      <label for="${cbId}">${name}</label>
+      <a href="${url}" target="_blank" rel="noopener">задачи ↗</a>
+    `;
+    const cb = row.querySelector("input");
+    cb.addEventListener("change", () => {
+      state[key] = cb.checked;
+      row.classList.toggle("checked", cb.checked);
+      saveState(state);
+      updateTaskBadge(wrap, task);
+      updateDashboard();
+    });
+    bodyInner.appendChild(row);
+  });
+
+  body.appendChild(bodyInner);
+  wrap.appendChild(header);
+  wrap.appendChild(progressBar);
+  wrap.appendChild(body);
+
+  updateTaskBadge(wrap, task);
+  return wrap;
+}
+
+function updateTaskBadge(wrap, task) {
+  const total = task.subs.length;
+  let done = 0;
+  task.subs.forEach((_, idx) => { if (state[subKey(task.num, idx)]) done++; });
+  const badge = wrap.querySelector(".task-badge");
+  const numEl = wrap.querySelector(".task-num");
+  const fill = wrap.querySelector(".task-progress-fill");
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  badge.textContent = done + " / " + total;
+  badge.classList.toggle("done", done === total);
+  numEl.classList.toggle("done", done === total);
+  fill.style.width = pct + "%";
+}
+
+function updateDashboard() {
+  let total = 0, done = 0;
+  DATA.forEach(task => {
+    total += task.subs.length;
+    task.subs.forEach((_, idx) => { if (state[subKey(task.num, idx)]) done++; });
+  });
+  document.getElementById("totalCount").textContent = total;
+  document.getElementById("doneCount").textContent = done;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById("percent").textContent = pct;
+  document.getElementById("progressInner").style.width = pct + "%";
+}
+
+document.getElementById("expandAll").addEventListener("click", () => {
+  document.querySelectorAll(".task").forEach(t => t.classList.add("open"));
+});
+document.getElementById("collapseAll").addEventListener("click", () => {
+  document.querySelectorAll(".task").forEach(t => t.classList.remove("open"));
+});
+document.getElementById("resetAll").addEventListener("click", () => {
+  if (confirm("Сбросить весь прогресс? Это действие нельзя отменить.")) {
+    state = {};
+    saveState(state);
+    render();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
